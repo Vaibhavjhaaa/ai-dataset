@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Dataset Analysis Result</h1>
+
+        <div class="results">
+
+            <div class="card">
+                <h2>{{ rows }}</h2>
+                <p>Total Rows</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ columns }}</h2>
+                <p>Total Columns</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ missing_values }}</h2>
+                <p>Missing Values</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ duplicate_rows }}</h2>
+                <p>Duplicate Rows</p>
+            </div>
+
+        </div>
+
+        <h2>Column Details</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Column Name</th>
+                    <th>Data Type</th>
+                    <th>Missing Values</th>
+                    <th>Unique Values</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for column in column_info %}
+
+                <tr>
+                    <td>{{ column.name }}</td>
+                    <td>{{ column.type }}</td>
+                    <td>{{ column.missing }}</td>
+                    <td>{{ column.unique }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+        <br>
+
+        <a href="/">
+            <button>Analyze Another Dataset</button>
+        </a>
+
+    </div>
+
+</body>
+</html>
